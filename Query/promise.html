@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1></h1>
+    <button>Start TimeOut</button>
+    <button>Clear TimeOut</button>
+    <button>Start Interval</button>
+    <button>Clear Interval</button>
+</body>
+<script>
+    var buttons = document.querySelectorAll("button");
+    var timeId;
+    var intervalId;
+
+    buttons[0].addEventListener("click",()=>{
+        timeId = setTimeout(() => {
+            console.log("Set Timeout is running..");
+        },2000);
+        console.log("Set Timeout Id", timeId);
+    });
+
+    buttons[1].addEventListener("click",()=>{
+        clearTimeout(timeId);
+        console.log("Set Timeout is cleared");
+    });
+
+    buttons[2].addEventListener("click", () => {
+        let count = 0;
+
+        clearInterval(intervalId);
+        intervalId = setInterval(() =>{
+            if(count === 10){
+                clearInterval(intervalId);
+                return;
+            }
+            document.querySelector("h1").innerHTML = `${++count}`;
+        },1000);
+    });
+
+    buttons[3].addEventListener("click", () => {
+        clearInterval(intervalId);       
+    });
+
+    new Promise((resolve, reject) => {
+        var data = 10;
+        resolve(data);
+    })
+    .then((res)=>console.log(res))
+    .catch((rej)=>console.log(rej));
+
+    var fun = async() => {
+        var data = await res.json();
+        console.log(data);
+    }
+
+    var result;
+
+    // fetch("https://dummyjson.com/products")
+    // .then((res)=> res.json())
+    // .then((res)=>console.log(res))
+    // .catch((E) => console.error(E));
+
+    var fetchApi = async() => {
+        var res = await fetch("https://dummyjson.com/products"{
+            method: "Post",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: "Vichitra",
+            })
+        });
+        var data = await res.json();
+        console.log(data);
+    };
+    fetchApi();
+
+</script>
+</html>

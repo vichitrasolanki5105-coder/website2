@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    <h1>JQUERY</h1>
+    <p id="Para2" class="Paras"></p>
+    <p id="para" class="Paras">
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Facilis, totam.
+    </p>
+    <p class="Paras">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt, fuga.
+    </p>
+    <p class="Paras">
+        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nulla, optio.
+    </p>
+    <input type="text" id="textInput">
+    
+</body>
+<script>
+    $("h1");
+    
+    $("document").ready(()=>{
+        console.log($("para2").html("<i>Hello</i>"));
+    });
+    $("document").ready(()=>{
+        console.log($("Para").text("<i>Hello</i>)"));
+    });
+
+    $(".Paras").css({"color": "red", backgroundColor: "black"});
+    $("h1,h2").css({color:"blue"});
+
+    $("input[type='text']").val("Hello");
+</script>
+</html>
