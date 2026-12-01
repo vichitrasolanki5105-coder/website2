@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            font-family: Arial, sans-serif;
+            background-color: black;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            text-align: center;
+        }
+        h1{
+            font-size: 45px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        p{
+            font-size: 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .buttons{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        button{
+            padding: 18px 35px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        button:hover{
+            transform: translate(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,00.2);
+        }
+        .success{
+            background: #20c997;
+        }
+        .error{
+            background: #ff5c5c;
+        }
+        .Warning{
+            background: #ffae42;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="Container">
+        <h1>Notification System</h1>
+        <p>Test different notification types</p>
+        <div class="buttons">
+            <button class="success" data-type="success">Success</button>
+            <button class="error" data-type="error">Error</button>
+            <button class="Warning" data-type="warning">Warning</button>
+        </div>
+    </div>
+    <div id="notification-container"></div>
+</body>
+<script>
+
+</script>
+</html>
