@@ -3,137 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Washing Machine</title>
-    <style>
-        *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        boddy{
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            background: linear-gradient(135deg,#53677e,#91a8c2);
-        }
-        .container{
-            width: 430px;
-            max-width: 100%;
-            padding: 30px 25px;
-            border-radius: 30px;
-            background: linear-gradient(145deg,#e8f4ff,#bad8ff);
-            box-shadow: 0 15px 40px #142b4b70;
-        }
-        .header{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-        .header h1{
-            font-size: 28px;
-            letter-spacing: 2px;
-            color: #10223c;
-        }
-        .toggle{
-            background: #0875ff;
-            color: white;
-            padding: 11px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-        }
-        h3{
-            margin-bottom: 12px;
-            color: #14243a;
-        }
-        select{
-            width: 100%;
-            padding: 15px;
-            border-radius: 15px;
-            border: 2px solid #c3d9f5;
-            background: #eaf4ff;
-            font-size: 15px;
-            margin-bottom: 25px;
-            outline: none;
-            cursor: pointer;
-        }
-        .display{
-            background: #080e18;
-            color: white;
-            padding: 22px 10px;
-            border-radius: 20px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            margin-bottom: 35px;
-            box-shadow: 0 5px 15px #001b3c40;
-        }
-        .display div{
-            text-align: center;
-        }
-        .display p{
-            color: #a8bedc;
-            margin-bottom: 8px;
-        }
-        .display h2{
-            font-size: 25px;
-        }
-        .divider{
-            height: 65px;
-            width: 2px;
-            background: #168aff;
-        }
-    </style>
+    <title>Document</title>
 </head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #111827, #1e3a5f);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        padding: 20px;
+    }
+    .machine-container{
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+    }
+    h1{
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+    .subtitle{
+        color: #94a3b8;
+        margin-bottom: 25px;
+    }
+    .machine{
+        background: #e2e8f0;
+        color: #1e293b;
+        padding: 25px;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .machine-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    .machine-header h2{
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+    #status{
+        background: #94a3b8;
+        color: white;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+    .mode-section{
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    .mode-section label{
+        display: block;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+     select{
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: white;
+        font-size: 14px;
+        outline: none;
+    }
+     .display-section{
+        background: #0f172a;
+        color: #22c55e;
+        display: flex;
+        justify-content: space-around;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+    .display-item span{
+        font-size: 10px;
+        color: #94a3b8;
+    }
+    .display-item h2{
+        margin-top:8px;
+        font-family: monospace;
+        font-size: 25px;
+    }
+    .drum-container{
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px 0 30px;
+    }
+    .drum{
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #94a3b8, #475569);
+        padding: 10px;
+        box-shadow:inset 0px 5px 15px rgba(0,0,0,03), 0 5px 15px rgba(0,0,0,0.2); 
+    }
+    .drum-inner{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(circle, #0f172a, #334155);
+        border: 8px solid #cbd5e1;
+        overflow: hidden;
+    }
+    .drum-inner.spinning{
+        animation: rotateDrum 1.5s linear infinite;
+    }
+</style>
 <body>
-    <div class="container">
-        <h1>WASH PRO</h1>
-        <span class="toggle">Washing</span>
-    </div>
-    <h3>Select Wash Mode</h3>
-    <select id="mode" onchange="changeMode()">
-        <option value="0">Normal Wash - 30 Min</option>
-        <option value="1">Quick Wash - 15 Min</option>
-        <option value="2">Heavy Wash - 10 Min</option>
-    </select>
-    <div class="display">
-        <div>
-            <p>Time Left</p>
-            <h2 id="time">30:00</h2>
-        </div>
-        <div class="divider"></div>
-        <div>
-            <p>Water Level</p>
-            <h2 id="waterLevel">High</h2>
-        </div>
-    </div>
-    <div class="dial-area">
-        <button class="arrow" onclick="previousMode()">.</button>
-        <div class="dial">
-            <div class="dial-ring"></div>
-            <div class="dial-inner">
-                <div class="water">
-                    <div class="wave wave1"></div>
-                    <div class="wave wave2"></div>
+    <div class="machine-container">
+        <h1>Washing Machine</h1>
+        <p class="subtitle">Advanced Laundry Control System</p>
+
+        <div class="machine">
+            <div class="machine-header">
+                <h2>WASH PRO</h2>
+                <span id="status">IDLE</span>
+            </div>
+
+            <div class="control-panel">
+                <div class="mode-section">
+                    <label>Select Wash Mode</label>
+
+                    <select id="WashMode">
+                        <option value="10">Quick Wash - 10 Min</option>
+                        <option value="20">Normal Wash - 20 Min</option>
+                        <option value="30">Heavy Wash - 30 Min</option>
+                    </select>
                 </div>
-                <div class="inner-content">
-                    <div class="wash-icon">🧺</div>
-                    <h2 id="dialName">Normal<br>Wash</h2>
+                <div class="display-section">
+                    <div class="display-item">
+                        <span>TIME LEFT</span>
+                        <h2 id="timer">00:00</h2>
+                    </div>
+                    <div class="display-item">
+                        <span>WATER LEVEL</span>
+                        <h2 id="WaterText">0%</h2>
+                    </div>    
                 </div>
             </div>
-            <div class="indicator"></div>
-        </div>
-        <button class="arrow" onclick="nextMode()"></button>
-    </div>
+            <div class="drum-container">
+                <div class="drum">
+                    <div class="drum-inner" id="drum">
+                        <div class="clothes">
+                            <div class="cloth cloth1"></div>
+                            <div class="cloth cloth2"></div>
+                            <div class="cloth cloth3"></div>
+                        </div>
 
-    <div class="buttons">
-        <button class="start" onclick="startWash()">Start</button>
-        <button class="pause" onclick="pauseWash()">Pause</button>
-        <button class="reset" onclick="resetWash()">Reset</button>
+                        <div class="water" id="water"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="startBtn">Start</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="stopBtn">Stop</button>
+            </div>
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>WASHING PROGRESS</span>
+                    <span id="ProgressText">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress"></div>
+                </div>
+            </div>
+        </div>
+        <p class="footer">SMART TECHNOLOGY • BETTER CLEANING </p>
     </div>
-    <div class="status" id="status">Machine Ready</div>
 </body>
 </html>
